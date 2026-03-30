@@ -1,0 +1,43 @@
+<section id="stack" class="process-section">
+  <!-- Logo filigrane arrière-plan -->
+  <div class="process-logo-bg">
+    <img src="/terasys_no.png" alt=""/>
+  </div>
+
+  <div class="process-header">
+    <div class="eyebrow anim-fadeup">COMMENT ON TRAVAILLE</div>
+    <h2 class="section-title anim-fadeup">NOTRE <span>PROCESSUS</span><br>EN 5 ÉTAPES</h2>
+  </div>
+  <div class="process-list">
+    @for (step of process; track step.num) {
+      <div class="process-step anim-fadeup">
+        <div class="step-num">{{ step.num }}</div>
+        <div class="step-line"></div>
+        <div class="step-content">
+          <div class="step-title">{{ step.title }}</div>
+          <div class="step-desc">{{ step.desc }}</div>
+        </div>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="testimonials-section">
+  <div class="eyebrow anim-fadeup" style="text-align:center;margin-bottom:16px;">ILS NOUS FONT CONFIANCE</div>
+  <h2 class="section-title anim-fadeup" style="text-align:center;margin-bottom:60px;">CE QU'ILS <span>DISENT</span> DE NOUS</h2>
+  <div class="testi-grid anim-stagger">
+    @for (t of testimonials; track t.name) {
+      <div class="testi-card">
+        <div class="quote-mark">"</div>
+        <p class="testi-text">{{ t.text }}</p>
+        <div class="testi-author">
+          <img [src]="t.img" [alt]="t.name" class="author-img" loading="lazy"/>
+          <div>
+            <div class="author-name">{{ t.name }}</div>
+            <div class="author-role">{{ t.role }}</div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

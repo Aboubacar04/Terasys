@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>TeraSys — Développement Digital</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    /* Le loader couvre tout */
+    #app-loader {
+      position: fixed;
+      inset: 0;
+      background: #fff;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+
+    #loader-logo {
+      width: 110px; height: 110px;
+      object-fit: contain;
+      opacity: 0;
+      animation: logoBounce 0.8s cubic-bezier(0.16,1,0.3,1) forwards 0.1s;
+      filter: drop-shadow(0 10px 30px rgba(189,80,47,0.45));
+    }
+
+    @keyframes logoBounce {
+      0%   { opacity:0; transform: scale(0.3) rotate(-20deg); }
+      65%  { opacity:1; transform: scale(1.1) rotate(4deg); }
+      100% { opacity:1; transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes logoPulse {
+      0%,100% { transform:scale(1);    filter:drop-shadow(0 10px 30px rgba(189,80,47,0.35)); }
+      50%     { transform:scale(1.08); filter:drop-shadow(0 16px 42px rgba(189,80,47,0.65)); }
+    }
+
+    #loader-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 54px;
+      letter-spacing: 7px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      height: 66px;
+      min-width: 10px;
+    }
+
+    .char {
+      display: inline-block;
+      color: #111;
+      opacity: 0;
+      transform: translateY(66px);
+    }
+    .char.orange { color: #BD502F; }
+
+    @keyframes charUp {
+      0%   { opacity:0; transform: translateY(66px) scale(0.6); }
+      70%  { opacity:1; transform: translateY(-4px) scale(1.04); }
+      100% { opacity:1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOADER — s'affiche immédiatement, Angular charge en dessous -->
+<div id="app-loader">
+  <img id="loader-logo" src="/terasys_no.png" alt="TeraSys"/>
+  <div id="loader-text"></div>
+</div>
+
+<!-- Angular app -->
+<app-root></app-root>
+
+<script>
+(function() {
+  var loader = document.getElementById('app-loader');
+  var logoEl = document.getElementById('loader-logo');
+  var textEl = document.getElementById('loader-text');
+
+  var chars = [
+    {c:'T',o:false},{c:'e',o:false},{c:'r',o:false},{c:'a',o:false},
+    {c:'S',o:true}, {c:'y',o:true}, {c:'s',o:true}
+  ];
+
+  // ÉTAPE 1 : Logo pulse après apparition
+  setTimeout(function() {
+    logoEl.style.animation = 'logoPulse 0.9s ease-in-out infinite';
+  }, 1000);
+
+  // ÉTAPE 2 : Logo disparaît
+  setTimeout(function() {
+    logoEl.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+    logoEl.style.opacity = '0';
+    logoEl.style.transform = 'scale(0.7)';
+  }, 1700);
+
+  // ÉTAPE 3 : Texte sort lettre par lettre
+  setTimeout(function() {
+    var html = chars.map(function(ch, i) {
+      var delay = (0.1 * i) + 's';
+      return '<span class="char' + (ch.o ? ' orange' : '') + '" style="animation: charUp 0.55s cubic-bezier(0.16,1,0.3,1) forwards ' + delay + '">' + ch.c + '</span>';
+    }).join('');
+    textEl.innerHTML = html;
+  }, 2200);
+
+  // ÉTAPE 4 : Cacher le loader — Angular est forcément prêt après 3.5s
+  setTimeout(function() {
+    loader.style.transition = 'opacity 0.6s ease';
+    loader.style.opacity = '0';
+    loader.style.pointerEvents = 'none';
+  }, 3400);
+
+  // ÉTAPE 5 : Supprimer le loader du DOM
+  setTimeout(function() {
+    if (loader.parentNode) {
+      loader.parentNode.removeChild(loader);
+    }
+    window.scrollTo(0, 0);
+  }, 4100);
+
+})();
+</script>
+
+</body>
+</html>

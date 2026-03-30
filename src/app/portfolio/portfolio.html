@@ -1,0 +1,35 @@
+<section id="portfolio" class="portfolio-section">
+  <div class="portfolio-header">
+    <div class="left">
+      <div class="eyebrow anim-fadeup">NOS RÉALISATIONS</div>
+      <h2 class="section-title anim-fadeup">DES PROJETS QUI<br><span>PARLENT</span> D'EUX-MÊMES</h2>
+    </div>
+    <div class="right anim-fadeup">
+      <p class="section-sub">Chaque projet reflète notre engagement pour l'excellence. Découvrez quelques-unes de nos réalisations récentes.</p>
+      <button class="btn-all">Voir tous les projets →</button>
+    </div>
+  </div>
+
+  <div class="portfolio-grid anim-stagger">
+    @for (p of projects; track p.title) {
+      <div class="port-card" [class.large]="p.size === 'large'">
+        <div class="port-img-wrap anim-reveal">
+          <img [src]="p.img" [alt]="p.title" class="port-img anim-parallax" loading="lazy"/>
+          <div class="port-overlay">
+            <div class="port-tags">
+              @for (tag of p.tags; track tag) {
+                <span class="port-tag">{{ tag }}</span>
+              }
+            </div>
+          </div>
+        </div>
+        <div class="port-info">
+          <div class="port-cat">{{ p.cat }}</div>
+          <div class="port-title">{{ p.title }}</div>
+          <div class="port-desc">{{ p.desc }}</div>
+          <div class="port-link">Voir le projet →</div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

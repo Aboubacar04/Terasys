@@ -1,0 +1,19 @@
+@media (pointer: fine) {
+  * { cursor: none !important; }
+  .cursor {
+    position: fixed; width: 36px; height: 36px;
+    border: 2px solid #BD502F; border-radius: 50%;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: multiply; will-change: transform;
+  }
+  .cursor-dot {
+    position: fixed; width: 5px; height: 5px;
+    background: #BD502F; border-radius: 50%;
+    pointer-events: none; z-index: 99999;
+    transform: translate(-50%, -50%); will-change: transform;
+  }
+}
+@media (pointer: coarse) {
+  .cursor, .cursor-dot { display: none !important; }
+}

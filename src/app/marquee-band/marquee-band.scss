@@ -1,0 +1,6 @@
+.marquee-section { background:#f8f6f4; padding:26px 0; overflow:hidden; border-top:1px solid #f0ede9; border-bottom:1px solid #f0ede9; }
+.marquee-track { overflow:hidden; }
+.marquee-inner { display:flex; align-items:center; width:max-content; animation:marqueeScroll 28s linear infinite; &:hover { animation-play-state:paused; } }
+@keyframes marqueeScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.marquee-item { display:flex; align-items:center; gap:12px; padding:0 34px; white-space:nowrap; span { font-family:'Bebas Neue',sans-serif; font-size:19px; color:#999; letter-spacing:2px; transition:color .3s; } &:hover span { color:#BD502F; } }
+.marquee-logo { width:20px; height:20px; object-fit:contain; opacity:.3; transition:opacity .3s; .marquee-item:hover & { opacity:.8; } }

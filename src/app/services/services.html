@@ -1,0 +1,114 @@
+<section id="services" class="services-section">
+  <div class="services-header">
+    <div class="eyebrow anim-fadeup">NOS EXPERTISES</div>
+    <h2 class="section-title anim-fadeup">CE QUE NOUS<br><span>CRÉONS</span> POUR VOUS</h2>
+    <p class="section-sub anim-fadeup">Chaque projet est unique. Nous concevons des solutions digitales sur mesure qui répondent exactement à vos besoins.</p>
+  </div>
+
+  <div class="services-list">
+    @for (svc of services; track svc.num; let i = $index) {
+      <div class="svc-row" [class.reverse]="i % 2 !== 0">
+
+        <div class="svc-img-col" [class.anim-fadeleft]="i%2===0" [class.anim-faderight]="i%2!==0">
+          <div class="svc-img-wrap anim-reveal">
+            <img [src]="svc.img" [alt]="svc.title" class="svc-img anim-parallax" loading="lazy"/>
+            <div class="svc-num-badge">{{ svc.num }}</div>
+            <!-- Mockup téléphone scanner pour service 02 -->
+            @if (svc.icon === 'scan') {
+              <div class="phone-mockup">
+                <div class="phone-frame">
+                  <div class="phone-screen">
+                    <div class="scan-header">
+                      <div class="scan-dot"></div>
+                      <span>TeraSys Scan</span>
+                    </div>
+                    <div class="scan-area">
+                      <div class="scan-corner tl"></div>
+                      <div class="scan-corner tr"></div>
+                      <div class="scan-corner bl"></div>
+                      <div class="scan-corner br"></div>
+                      <div class="scan-line"></div>
+                      <div class="qr-placeholder">
+                        <svg viewBox="0 0 100 100" width="70" height="70" fill="none">
+                          <rect x="5" y="5" width="35" height="35" rx="4" stroke="white" stroke-width="3" fill="none"/>
+                          <rect x="15" y="15" width="15" height="15" fill="white" rx="2"/>
+                          <rect x="60" y="5" width="35" height="35" rx="4" stroke="white" stroke-width="3" fill="none"/>
+                          <rect x="70" y="15" width="15" height="15" fill="white" rx="2"/>
+                          <rect x="5" y="60" width="35" height="35" rx="4" stroke="white" stroke-width="3" fill="none"/>
+                          <rect x="15" y="70" width="15" height="15" fill="white" rx="2"/>
+                          <rect x="60" y="60" width="8" height="8" fill="white" rx="1"/>
+                          <rect x="72" y="60" width="8" height="8" fill="white" rx="1"/>
+                          <rect x="84" y="60" width="11" height="8" fill="white" rx="1"/>
+                          <rect x="60" y="72" width="8" height="8" fill="white" rx="1"/>
+                          <rect x="72" y="72" width="23" height="8" fill="white" rx="1"/>
+                          <rect x="60" y="84" width="20" height="11" fill="white" rx="1"/>
+                          <rect x="84" y="84" width="11" height="11" fill="white" rx="1"/>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="scan-result">
+                      <div class="result-icon">✓</div>
+                      <span>Amadou Diallo — 08:42</span>
+                    </div>
+                    <div class="scan-status">
+                      <div class="status-dot"></div>
+                      <span>Pointage enregistré</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="svc-content-col" [class.anim-faderight]="i%2===0" [class.anim-fadeleft]="i%2!==0">
+          <div class="svc-icon-wrap">
+            @if (svc.icon === 'monitor') {
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#BD502F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+              </svg>
+            }
+            @if (svc.icon === 'scan') {
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#BD502F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="3" y1="12" x2="21" y2="12"/>
+              </svg>
+            }
+            @if (svc.icon === 'layers') {
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#BD502F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+              </svg>
+            }
+            @if (svc.icon === 'shield') {
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#BD502F" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>
+              </svg>
+            }
+          </div>
+          <h3 class="svc-title">{{ svc.title }}</h3>
+          <p class="svc-desc">{{ svc.desc }}</p>
+          <ul class="svc-items anim-stagger">
+            @for (item of svc.items; track item) {
+              <li class="svc-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#BD502F" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                {{ item }}
+              </li>
+            }
+          </ul>
+          <button class="svc-btn">En savoir plus →</button>
+        </div>
+
+      </div>
+    }
+  </div>
+</section>
+
+<div class="stats-band">
+  @for (stat of stats; track stat.label) {
+    <div class="stat-col anim-fadeup">
+      <div class="stat-val">
+        <span class="anim-counter" [attr.data-target]="stat.val" [attr.data-suffix]="stat.suffix">{{ stat.val }}{{ stat.suffix }}</span>
+      </div>
+      <div class="stat-label">{{ stat.label }}</div>
+    </div>
+  }
+</div>

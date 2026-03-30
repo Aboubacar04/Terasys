@@ -1,0 +1,47 @@
+.portfolio-section { padding: 100px 60px; background: #fff; }
+
+.portfolio-header { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:flex-end; margin-bottom:56px; }
+.eyebrow { font-size:11px; font-weight:700; color:#BD502F; letter-spacing:.2em; margin-bottom:14px; }
+.section-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(40px,5vw,62px); color:#111; letter-spacing:3px; line-height:1.05; span { color:#BD502F; } }
+.section-sub { font-size:15px; color:#888; line-height:1.8; margin-bottom:24px; }
+.btn-all {
+  background:transparent; color:#BD502F; border:2px solid #BD502F;
+  padding:12px 26px; border-radius:8px; font-family:'DM Sans',sans-serif;
+  font-size:14px; font-weight:700; cursor:pointer; transition:all .25s;
+  &:hover { background:#BD502F; color:#fff; transform:translateY(-2px); box-shadow:0 8px 24px rgba(189,80,47,.35); }
+}
+
+.portfolio-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+
+.port-card {
+  background:#f8f8f8; border-radius:16px; overflow:hidden;
+  cursor:pointer; transition:all .35s;
+  &:hover { transform:translateY(-6px); box-shadow:0 20px 60px rgba(0,0,0,.1); }
+  &.large { grid-column:span 2; }
+}
+.port-img-wrap { position:relative; overflow:hidden; aspect-ratio:16/9; }
+.port-img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s;
+  .port-card:hover & { transform:scale(1.05); }
+}
+.port-overlay {
+  position:absolute; inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,.7) 0%,transparent 55%);
+  opacity:0; transition:opacity .3s;
+  display:flex; align-items:flex-end; padding:20px;
+  .port-card:hover & { opacity:1; }
+}
+.port-tags { display:flex; gap:8px; flex-wrap:wrap; }
+.port-tag { background:rgba(189,80,47,.9); color:#fff; font-size:11px; font-weight:700; padding:4px 12px; border-radius:100px; }
+.port-info { padding:22px; }
+.port-cat { font-size:10px; font-weight:700; color:#BD502F; letter-spacing:.15em; margin-bottom:8px; }
+.port-title { font-family:'Bebas Neue',sans-serif; font-size:22px; color:#111; letter-spacing:1px; margin-bottom:6px; }
+.port-desc { font-size:13px; color:#888; line-height:1.6; margin-bottom:12px; }
+.port-link { font-size:13px; font-weight:700; color:#BD502F; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  .portfolio-section { padding: 60px 24px; }
+  .portfolio-header { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  .port-card.large { grid-column: span 1; }
+}

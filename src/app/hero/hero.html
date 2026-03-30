@@ -1,0 +1,73 @@
+<section class="slider">
+
+  @for (slide of slides; track slide.tag; let i = $index) {
+    <div class="slide" [class.active]="i === current">
+      <div class="slide-bg" [style.background-image]="'url(' + slide.bg + ')'"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content">
+        <div class="slide-tag">{{ slide.tag }}</div>
+        <h1 class="slide-title">
+          {{ slide.title }}<br>
+          <span class="orange">{{ slide.titleOrange }}</span><br>
+          <span class="italic-light">{{ slide.titleItalic }}</span>
+        </h1>
+        <p class="slide-desc">{{ slide.desc }}</p>
+        <div class="slide-btns">
+          <button class="btn-main" (click)="scrollToContact()">
+            {{ slide.btnMain }} <span class="arrow">→</span>
+          </button>
+          <button class="btn-ghost">{{ slide.btnGhost }}</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Logo filigrane décoratif -->
+  <div class="hero-logo-watermark">
+    <img src="/terasys_no.png" alt="" />
+  </div>
+
+  <!-- Floating elements -->
+  <div class="float-el float-a">
+    <div class="float-card">
+      <div class="fc-label">PROJETS LIVRÉS</div>
+      <div class="fc-val">20+</div>
+      <div class="fc-sub">clients satisfaits</div>
+    </div>
+  </div>
+  <div class="float-el float-b">
+    <div class="float-tag"><div class="pulse-dot"></div>DISPONIBLE MAINTENANT</div>
+  </div>
+  <div class="float-el float-c">
+    <div class="float-card">
+      <div class="fc-label">SATISFACTION</div>
+      <div class="fc-val">100%</div>
+      <div class="fc-sub">sur tous les projets</div>
+    </div>
+  </div>
+
+  <div class="slide-counter">
+    <div class="count-current">{{ currentLabel }}</div>
+    <div class="count-total">/ {{ totalLabel }}</div>
+  </div>
+  <div class="slider-nav">
+    @for (slide of slides; track slide.tag; let i = $index) {
+      <div class="dot" [class.active]="i === current" (click)="goTo(i)"></div>
+    }
+  </div>
+  <div class="slider-arrows">
+    <button class="arr-btn" (click)="prev()">&#8592;</button>
+    <button class="arr-btn" (click)="next()">&#8594;</button>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+    <span class="scroll-text">SCROLL</span>
+  </div>
+
+  <div class="progress-bar" [style.width.%]="progress"></div>
+
+</section>

@@ -1,0 +1,43 @@
+<section id="about" class="about-section">
+
+  <!-- Logo seul centré — séparateur décoratif -->
+  <div class="about-logo-divider anim-scalein">
+    <img src="/terasys_no.png" alt="TeraSys" class="divider-logo"/>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-imgs anim-fadeleft">
+      <div class="img-main anim-reveal">
+        <img loading="eager" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=95" alt="équipe TeraSys" class="anim-parallax"/>
+        <div class="img-badge anim-scalein">
+          <div class="badge-num">5+</div>
+          <div class="badge-lbl">Années d'expérience</div>
+        </div>
+      </div>
+      <div class="img-secondary anim-reveal">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?w=600&q=90" alt="travail en équipe"/>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <div class="eyebrow anim-fadeup">QUI SOMMES-NOUS</div>
+      <h2 class="about-title anim-fadeup">NOUS SOMMES PLUS<br>QU'UNE <span>AGENCE.</span></h2>
+      <p class="about-text anim-fadeup">
+        TeraSys est une entreprise de création digitale passionnée. Nous ne livrons pas simplement des projets — nous construisons des partenariats durables avec des entreprises qui veulent faire la différence dans leur secteur.
+      </p>
+      <p class="about-text anim-fadeup">
+        Notre approche combine créativité, rigueur technique et écoute active pour transformer vos idées en réalités digitales qui impressionnent vos clients et accélèrent votre croissance.
+      </p>
+      <div class="values-grid anim-stagger">
+        @for (v of values; track v.title) {
+          <div class="value-card">
+            <div class="value-icon">{{ v.icon }}</div>
+            <div class="value-title">{{ v.title }}</div>
+            <div class="value-desc">{{ v.desc }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+<div class="marquee-section">
+  <div class="marquee-track">
+    <div class="marquee-inner">
+      @for (item of items; track item) {
+        <div class="marquee-item">
+          <img src="/terasys_no.png" alt="" class="marquee-logo"/>
+          <span>{{ item }}</span>
+        </div>
+      }
+      <!-- Duplicate pour loop infini -->
+      @for (item of items; track item + '_dup') {
+        <div class="marquee-item">
+          <img src="/terasys_no.png" alt="" class="marquee-logo"/>
+          <span>{{ item }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</div>

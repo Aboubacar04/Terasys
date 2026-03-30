@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --terra: #BD502F;
+  --terra-dark: #A8431F;
+  --terra-light: #FAF0EC;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #fff;
+  color: #111;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { text-decoration: none; }
+button { font-family: inherit; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #f8f8f8; }
+::-webkit-scrollbar-thumb { background: #BD502F; border-radius: 10px; }
+
+/* Sélection */
+::selection { background: rgba(189,80,47,0.15); color: #111; }
+
+/* Classes animation — invisibles au départ */
+.anim-fadeup    { opacity: 0; }
+.anim-fadeleft  { opacity: 0; }
+.anim-faderight { opacity: 0; }
+.anim-scalein   { opacity: 0; }
+.anim-stagger > * { opacity: 0; }
+.anim-reveal    { overflow: hidden; }
